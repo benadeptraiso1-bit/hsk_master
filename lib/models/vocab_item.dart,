@@ -1,1 +1,52 @@
+class VocabItem {
+  final String id;
+  final int hskLevel; // 1, 2, 3, 4
+  final String topic;
+  final String hanzi;
+  final String pinyin;
+  final String meaningVi;
+  final String exampleHanzi;
+  final String examplePinyin;
+  final String exampleVi;
+
+  const VocabItem({
+    required this.id,
+    required this.hskLevel,
+    required this.topic,
+    required this.hanzi,
+    required this.pinyin,
+    required this.meaningVi,
+    required this.exampleHanzi,
+    required this.examplePinyin,
+    required this.exampleVi,
+  });
+}
+
+class VocabProgress {
+  final String vocabId;
+  int level; // 0: mới, 1..5: mức độ nhớ (SRS)
+  DateTime nextReview;
+  bool isKnown;
+
+  VocabProgress({
+    required this.vocabId,
+    this.level = 0,
+    required this.nextReview,
+    this.isKnown = false,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'vocabId': vocabId,
+        'level': level,
+        'nextReview': nextReview.toIso8601String(),
+        'isKnown': isKnown,
+      };
+
+  factory VocabProgress.fromJson(Map<String, dynamic> json) => VocabProgress(
+        vocabId: json['vocabId'],
+        level: json['level'] ?? 0,
+        nextReview: DateTime.tryParse(json['nextReview'] ?? '') ?? DateTime.now(),
+        isKnown: json['isKnown'] ?? false,
+      );
+}
 
